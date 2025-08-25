@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Notes</h2>
+<div class="cards">
+  {% for n in notes %}
+    <a class="card" href="{{ url_for('view_note', token=n['token']) }}">
+      <h3>{{ n['title'] }}</h3>
+      <p><strong>Reveals:</strong> {{ n['reveal_at'] }}</p>
+      <code>/n/{{ n['token'][:8] }}…</code>
+    </a>
+  {% else %}
+    <p>No notes yet. <a href="{{ url_for('new_note') }}">Create your first one →</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

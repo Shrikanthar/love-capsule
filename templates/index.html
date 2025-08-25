@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Time‑locked love notes</h1>
+  <p>Write a message now that unlocks for your bf at a future moment. Send the secret link and watch the countdown together ✨</p>
+  <div class="cta">
+    <a class="btn" href="{{ url_for('new_note') }}">Create a Love Note</a>
+    <a class="btn ghost" href="{{ url_for('list_notes') }}">See My Notes</a>
+  </div>
+</section>
+{% endblock %}

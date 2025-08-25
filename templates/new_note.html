@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>New Love Note</h2>
+<form method="post" class="card form">
+  <div class="grid">
+    <label>To
+      <input name="to_name" placeholder="His name (optional)">
+    </label>
+    <label>From
+      <input name="from_name" value="{{ default_author }}" placeholder="Your name">
+    </label>
+  </div>
+
+  <label>Title
+    <input name="title" required placeholder="e.g., Our next adventure">
+  </label>
+
+  <label>Message
+    <textarea name="message" required rows="6" placeholder="Write something sweet…"></textarea>
+  </label>
+
+  <div class="grid">
+    <label>Reveal at
+      <input type="datetime-local" name="reveal_at" required>
+    </label>
+    <label>Pick an emoji
+      <input name="emoji" value="💖" placeholder="💘">
+    </label>
+  </div>
+
+  <label>Theme
+    <select name="theme">
+      <option value="rose">Rose</option>
+      <option value="lavender">Lavender</option>
+      <option value="ocean">Ocean</option>
+      <option value="sunset">Sunset</option>
+    </select>
+  </label>
+
+  <button class="btn" type="submit">Save & Get Secret Link</button>
+</form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+{% set theme = note['theme'] or 'rose' %}
+<div class="capsule {{ theme }} card">
+  <div class="emoji">{{ note['emoji'] or '💖' }}</div>
+  <h2>{{ note['title'] }}</h2>
+  {% if note['to_name'] %}<p class="tofrom">To {{ note['to_name'] }}{% if note['from_name'] %}, from {{ note['from_name'] }}{% endif %}</p>{% endif %}
+  {% if not is_revealed %}
+    <div class="locked">
+      <p>This message unlocks at <strong>{{ note['reveal_at'] }}</strong>.</p>
+      <div id="countdown" class="countdown" aria-live="polite">Counting down…</div>
+    </div>
+  {% else %}
+    <div class="message">{{ note['message'] | replace('\n', '<br>') | safe }}</div>
+  {% endif %}
+  <div class="share">
+    <p>Secret link:</p>
+    <input id="link" readonly value="{{ request.url }}">
+    <button class="btn ghost" onclick="navigator.clipboard.writeText(document.getElementById('link').value)">Copy</button>
+  </div>
+</div>
+
+{% if not is_revealed %}
+<script>
+  const revealAt = new Date("{{ note['reveal_at'] }}").getTime();
+  function fmt(n){return String(n).padStart(2,'0')}
+  function ticker(){
+    const now = Date.now();
+    let diff = Math.max(0, revealAt - now);
+    const s = Math.floor(diff/1000)%60;
+    const m = Math.floor(diff/60000)%60;
+    const h = Math.floor(diff/3600000)%24;
+    const d = Math.floor(diff/86400000);
+    const el = document.getElementById('countdown');
+    if(!el) return;
+    if(diff<=0){
+      location.reload();
+    } else {
+      el.textContent = `${d}d ${fmt(h)}h ${fmt(m)}m ${fmt(s)}s`;
+    }
+  }
+  ticker();
+  setInterval(ticker, 1000);
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Love Capsule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="theme-rose">
+    <header>
+      <a class="brand" href="{{ url_for('index') }}">💖 Love Capsule</a>
+      <nav>
+        <a href="{{ url_for('new_note') }}">New Love Note</a>
+        <a href="{{ url_for('list_notes') }}">My Notes</a>
+        <a href="https://github.com/new" target="_blank" rel="noopener">Create GitHub Repo</a>
+      </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      Made with ❤️ for someone special · MIT Licensed
+    </footer>
+  </body>
+</html>
